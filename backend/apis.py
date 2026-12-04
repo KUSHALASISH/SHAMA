@@ -1,6 +1,6 @@
 from flask_restful import Api,Resource
 from flask import request
-from SHAMA.backend.models import db,User
+from models import db,User
 from werkzeug.security import generate_password_hash,check_password_hash
 from flask_jwt_extended import JWTManager,jwt_required,get_jwt_identity,create_access_token
 

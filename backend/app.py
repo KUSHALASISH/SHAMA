@@ -1,9 +1,9 @@
 from flask import Flask 
 from flask_sock import Sock
-from SHAMA.backend.models import db,User
+from models import db,User
 from werkzeug.security import generate_password_hash,check_password_hash
 from dotenv import load_dotenv
-from SHAMA.backend.apis import api,jwt
+from apis import api,jwt
 from flask_cors import CORS
 load_dotenv()
 import os 
