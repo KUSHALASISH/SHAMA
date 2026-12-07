@@ -1,4 +1,3 @@
-
 <template>
   <div class="register-page">
 
@@ -115,6 +114,7 @@
 </template>
 
 <script>
+import { API_URL } from '@/config'
 export default {
     data(){
         return{
@@ -130,7 +130,7 @@ export default {
     methods:{
         async regiser(){
             try{
-                const response=await fetch('http://127.0.0.1:5000/register',{
+                const response=await fetch(API_URL + '/register',{
                 method:"POST",
                 headers:{
                     "Content-Type": "application/json"
