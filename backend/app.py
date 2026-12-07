@@ -8,7 +8,7 @@ load_dotenv()
 import os 
 
 app=Flask(__name__)
-app.secret_key=os.getenv('APP_SECRET_KEY')
+app.secret_key='shama-practice-secret-key-change-me-1234567890'
 
 
 
@@ -19,19 +19,15 @@ api.init_app(app)
 
 
 #instance of jwt
-app.config['JWT_SECRET_KEY']=os.getenv('JWT_SECRET_KEY')
+app.config['JWT_SECRET_KEY']='shama-practice-jwt-secret-key-change-me-1234567890'
 jwt.init_app(app)
 
 #cors
-CORS(app,resources={
-    r'/*':{
-        'origin':["http://localhost:5173","http://127.0.0.1:5000"]
-    }
-})
+CORS(app)
 
 #init of socketio
 from sockets import socket
-socket.init_app(app,cors_allowed_origins=["http://localhost:5173"])
+socket.init_app(app,cors_allowed_origins="*")
 
 
 
@@ -70,4 +66,3 @@ with app.app_context():
             db.session.commit()
 if __name__ =="__main__":
     socket.run(app,debug=True)
-    
