@@ -1,4 +1,3 @@
-
 <template>
   <div class="login-page">
 
@@ -87,6 +86,7 @@
 </template>
 
 <script>
+import { API_URL } from '@/config'
 export default{
   data(){
     return{
@@ -99,7 +99,7 @@ export default{
   },
   methods:{
      async login(){
-      const response= await fetch('http://127.0.0.1:5000/login',
+      const response= await fetch(API_URL + '/login',
       {
         method:'POST',
         headers:{'content-type':'application/json'},
