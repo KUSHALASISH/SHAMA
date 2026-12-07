@@ -1,5 +1,3 @@
-
-
 <template>
   <div class="dashboard">
 
@@ -160,8 +158,9 @@
   </div>
 </template>
 <script>
+import { API_URL } from '@/config'
 import { io } from 'socket.io-client'
-const socket= io('http://localhost:5000/chat',{
+const socket= io(API_URL + '/chat',{
   autoConnect:false,
   reconnection:false 
 });
@@ -194,7 +193,7 @@ export default {
 
     const token = localStorage.getItem('token')
 
-    const response = await fetch('http://localhost:5000/user/history/'+user.id,{
+    const response = await fetch(API_URL + '/user/history/'+user.id,{
         method:"GET",
         headers:{
             "Content-Type":"application/json",
@@ -222,7 +221,7 @@ export default {
   }
       this.had_searched=true
       const token=localStorage.getItem('token')
-      const response = await fetch(`http://localhost:5000/search/users?q=${this.search_query}`,{
+      const response = await fetch(`${API_URL}/search/users?q=${this.search_query}`,{
         method:"GET",
         headers:{
           'Content-Type':'application/json',
