@@ -93,34 +93,38 @@ export default{
       message:'',
       formdata:{
         email:'kushalasish.505@gmail.com',
-        password:'8985876455',
+        password:'1234567890',
       }
     }
   },
   methods:{
-    async login(){
-      try{
-        const response=await fetch('http://127.0.0.1:5000/login',{
-          method:"POST",
-          headers:{
-            'Content-Type':'application/json',
-          },
-          body:JSON.stringify(this.formdata)
-        });
-        const data= await response.json()
+     async login(){
+      const response= await fetch('http://127.0.0.1:5000/login',
+      {
+        method:'POST',
+        headers:{'content-type':'application/json'},
+        body:JSON.stringify(this.formdata)
+      });
+      const data=await response.json()
+      this.message = data.message
+      // console.log('Status:', response.status)
+      // console.log('Response:', data)
+      if(response.ok){
+        localStorage.setItem('token',data.token);
+        localStorage.setItem('email',data.email);
+
         this.message=data.message
-        if(response.ok){
-          localStorage.setItem('token',data.token)
-          localStorage.setItem('email',data.email)
-          setTimeout(()=>{
-            this.$router.push('/register')
+        if(data.message=='Invalid Credentials'){
+          alert(data.message)
+        }else{
+          setTimeout(() =>{
+            this.$router.push('/user_dashboard')
           },500)
         }
-      }catch(error){
-        alert('failed to fetch')
       }
-    }
+   
   }
+}
 }
 
 

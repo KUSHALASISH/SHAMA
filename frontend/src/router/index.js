@@ -21,6 +21,11 @@ const router = createRouter({
       path: '/register',
       name:'register',
       component: () => import('../views/Auth/Registration.vue')
+    },
+    {
+      path:'/user_dashboard',
+      name:'dashboard',
+      component: ()=>import('../views/Users/User_dashboard.vue')
     }
   ],
 })

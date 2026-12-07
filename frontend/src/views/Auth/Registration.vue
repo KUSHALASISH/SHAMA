@@ -119,10 +119,10 @@ export default {
     data(){
         return{
             formdata:{
-                name:'Bhavana',
-                email:'bhavna@gmail.com',
-                password:'9989506414',
-                phone_number:'+91 9989506414'
+                name:'',
+                email:'',
+                password:'',
+                phone_number:''
             }
         }
 
