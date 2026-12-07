@@ -143,8 +143,8 @@ export default {
   data() {
     return {
 
-      message: 'kushal',  // to send messages
-      initial_name: 'k',  // for the current user logo
+      message: '',  // to send messages
+      initial_name: '',  // for the current user logo
 
       // both used for search query
       had_searched: false,
